@@ -480,7 +480,7 @@ def check_article_lists(incoming, names):
                     continue
                 ok = isinstance(block, dict) and (
                     (set(block) == {"heading"} and isinstance(block["heading"], str)) or
-                    ("quote" in block and set(block) <= {"quote", "source"} and
+                    (("quote" in block or "arabic" in block) and set(block) <= {"arabic", "quote", "source"} and
                      all(isinstance(v, str) for v in block.values())))
                 if not ok:
                     return where + ": block %d is not a paragraph, heading or quotation" % b

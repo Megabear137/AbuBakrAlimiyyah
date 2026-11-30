@@ -90,7 +90,9 @@
   }
 
   // The body is a list: a string is a paragraph, {heading} a section
-  // heading, {quote, source} a quotation set apart.
+  // heading, {arabic, quote, source} a quotation set apart: an ayah or hadith
+  // in Arabic (plain text, right to left) over its translation, either one
+  // optional.
   function renderBody(mount, body) {
     mount.textContent = "";
     (body || []).forEach(function (block) {
@@ -98,9 +100,11 @@
         mount.appendChild(el("p", "", inline(block)));
       } else if (block && block.heading) {
         mount.appendChild(el("h2", "", esc(block.heading)));
-      } else if (block && block.quote) {
+      } else if (block && (block.quote || block.arabic)) {
         mount.appendChild(el("blockquote", "",
-          ICONS.quote + "<p>" + inline(block.quote) + "</p>" +
+          ICONS.quote +
+          (block.arabic ? '<p class="quote__ar" lang="ar" dir="rtl">' + esc(block.arabic) + "</p>" : "") +
+          (block.quote ? "<p>" + inline(block.quote) + "</p>" : "") +
           (block.source ? "<cite>" + esc(block.source) + "</cite>" : "")));
       }
     });

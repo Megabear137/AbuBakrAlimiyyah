@@ -151,7 +151,8 @@ Every page also loads `nav.js` and `cart.js` (the cart's bag button and slip, wh
   are reached only by address),
   `body` (strings = paragraphs, `{"heading"}`). Cards stand in list order, packed dense.
 - Articles (`media.json` `articles.brothers`/`sisters`): `id` unique across both lists, `body` blocks
-  (string, `{"heading"}`, `{"quote","source"}`), a non-empty `href` replaces the page. The article page
+  (string, `{"heading"}`, `{"arabic","quote","source"}`: an ayah or hadith in Amiri, right to left, over
+  its translation, each part optional), a non-empty `href` replaces the page. The article page
   opens with the basmalah (Amiri's U+FDFD, the font preloaded), not the `excerpt`, which is only the
   home page card's text. Videos are one
   list, `videos.items` (`title`, `duration`, `thumbnail`, `href`; no date or subject).

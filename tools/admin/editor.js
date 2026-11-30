@@ -207,7 +207,7 @@
 
   // One block of the body: its tools, then the element as article.js
   // draws it, made editable. `block` is the JSON: a string, {heading} or
-  // {quote, source}.
+  // {arabic, quote, source}.
   function makeBlock(block) {
     var type = typeof block === "string" ? "p" : block && "heading" in block ? "h" : "quote";
     var wrap = el("div", "adm-block");
@@ -230,7 +230,12 @@
       wrap.appendChild(field("h2", false, "Section heading", block.heading));
     } else {
       var q = el("blockquote", "", QUOTE_ICON);
-      q.appendChild(field("p", true, "The quotation…", inline(block.quote)));
+      var ar = field("p", false, "Arabic (optional)", block.arabic);
+      ar.classList.add("quote__ar");
+      ar.lang = "ar";
+      ar.dir = "rtl";
+      q.appendChild(ar);
+      q.appendChild(field("p", true, "The translation or quotation…", inline(block.quote)));
       q.appendChild(field("cite", false, "Source (optional)", block.source));
       wrap.appendChild(q);
     }
@@ -248,15 +253,22 @@
   }
 
   function mainField(wrap) { return wrap.querySelector(".adm-field"); }
+  // A quotation's translation (its first field is the Arabic).
+  function quoteField(wrap) { return wrap.querySelector("blockquote > p:not(.quote__ar)"); }
   function blocks() { return Array.prototype.slice.call(ui.body.querySelectorAll(":scope > .adm-block")); }
 
   function readBlock(wrap) {
     var f = mainField(wrap);
     if (wrap.dataset.type === "p") return markupOf(f) || null;
     if (wrap.dataset.type === "h") return textOf(f) ? { heading: textOf(f) } : null;
-    var quote = markupOf(f), source = textOf(wrap.querySelector("cite"));
-    if (!quote) return null;
-    return source ? { quote: quote, source: source } : { quote: quote };
+    var arabic = textOf(wrap.querySelector(".quote__ar"));
+    var quote = markupOf(quoteField(wrap)), source = textOf(wrap.querySelector("cite"));
+    if (!quote && !arabic) return null;
+    var out = {};
+    if (arabic) out.arabic = arabic;
+    if (quote) out.quote = quote;
+    if (source) out.source = source;
+    return out;
   }
 
   function addBlock(type, after, focus) {
@@ -268,17 +280,19 @@
   }
 
   // Changes a block's type in place, keeping its words (and a quotation's
-  // source, in case it is changed back).
+  // Arabic and source, in case it is changed back).
   function retype(wrap, type) {
     if (wrap.dataset.type === type) return;
-    var f = mainField(wrap);
+    var f = wrap.dataset.type === "quote" ? quoteField(wrap) : mainField(wrap);
     var markup = wrap.dataset.type === "h" ? escMark(textOf(f)) : markupOf(f);
-    var cite = wrap.querySelector("cite");
+    var cite = wrap.querySelector("cite"), arField = wrap.querySelector(".quote__ar");
     var source = cite ? textOf(cite) : wrap.dataset.source || "";
-    var next = makeBlock(type === "p" ? markup : type === "h" ? { heading: textOf(f) } : { quote: markup, source: source });
+    var arabic = arField ? textOf(arField) : wrap.dataset.arabic || "";
+    var next = makeBlock(type === "p" ? markup : type === "h" ? { heading: textOf(f) } : { arabic: arabic, quote: markup, source: source });
     if (source) next.dataset.source = source;
+    if (arabic) next.dataset.arabic = arabic;
     wrap.replaceWith(next);
-    caretTo(mainField(next), true);
+    caretTo(type === "quote" ? quoteField(next) : mainField(next), true);
     setDirty();
   }
 
@@ -370,7 +384,7 @@
   function estimateMinutes() {
     commit();
     var words = [current.title, current.excerpt].concat(current.body.map(function (b) {
-      return typeof b === "string" ? b : (b.heading || b.quote || "") + " " + (b.source || "");
+      return typeof b === "string" ? b : [b.heading, b.arabic, b.quote, b.source].filter(Boolean).join(" ");
     })).join(" ").split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(words / 200));
   }
@@ -559,8 +573,10 @@
         var next = addBlock("p", wrap);
         mainField(next).appendChild(tail);
         caretTo(mainField(next), false);
+      } else if (f.classList.contains("quote__ar")) {
+        caretTo(quoteField(wrap), true);                  // the Arabic, its translation,
       } else if (f.tagName === "P") {
-        caretTo(wrap.querySelector("cite"), true);        // the quotation, then its source
+        caretTo(wrap.querySelector("cite"), true);        // then its source
       } else if (wrap) {
         addBlock("p", wrap);
       }
