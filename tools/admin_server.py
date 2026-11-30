@@ -74,7 +74,7 @@ LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TINT_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
-ARTICLE_TEXT = ("title", "subject", "author", "excerpt", "href")
+ARTICLE_TEXT = ("title", "subject", "author", "excerpt", "image", "href")
 BOOK_TEXT = ("title", "titleUrdu", "subject", "author", "description", "long", "cover", "color")
 BOOK_SIZES = ("small", "medium", "large")
 TEACHER_TEXT = ("honorific", "name", "bio")

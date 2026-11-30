@@ -292,7 +292,8 @@
   /* ------------------------ articles & videos ----------------------- */
   // The articles hold a brothers' and a sisters' list, chosen by the switch in
   // their head; the videos are one list. The choice is remembered per viewer,
-  // and the page works without storage.
+  // and the page works without storage. The switch shows only while both
+  // lists have articles; otherwise the one that has them is shown alone.
   var AUDIENCE_KEY = "alimiyyah.audience";
 
   function savedAudience() {
@@ -333,7 +334,8 @@
 
     var cards = [];
     var carousel = null;
-    if (n > 1) {
+    // The cards show even for a single article, as a start to the shelf.
+    if (n > 0) {
       var list = el("div", "slider__list");
       mount.appendChild(list);
       carousel = createCarousel({
@@ -341,6 +343,7 @@
         items: items,
         label: label,
         perView: function () { var w = window.innerWidth; return w < 560 ? 1 : w < 880 ? 2 : w < 1200 ? 3 : 4; },
+        keepSize: true,
         render: function (a, j) {
           var card = el("button", "slider__card board" + (j % 2 ? " board--rust" : ""),
             "<b>" + pad(j + 1) + "</b>" +
@@ -366,6 +369,9 @@
       at = i;
       var a = items[at];
       var href = articleHref(a);
+      // An article's `image` fills the panel; without one, the board and its book.
+      art.classList.toggle("slider__art--photo", !!a.image);
+      art.style.backgroundImage = a.image ? 'url("' + encodeURI(a.image) + '")' : "";
       body.innerHTML =
         '<div class="slider__tags">' +
           (a.subject ? '<span class="chip">' + esc(a.subject) + "</span>" : "") +
@@ -594,7 +600,9 @@
 
   function renderMedia(data, only) {
     var names = data.audiences || {};
-    var audience = only || savedAudience();
+    var lists = data.articles || {};
+    var both = (lists.brothers || []).length > 0 && (lists.sisters || []).length > 0;
+    var audience = only || (both ? savedAudience() : (lists.sisters || []).length ? "sisters" : "brothers");
     var handles = {};
     mediaSections.forEach(function (s) { if (s.handle) s.handle.destroy(); });
 
@@ -638,7 +646,7 @@
       mount.textContent = "";
 
       var items = (s.split ? data[s.key][audience] : data[s.key].items) || [];
-      var label = s.split ? name(audience) + "' " + s.noun : s.noun.charAt(0).toUpperCase() + s.noun.slice(1);
+      var label = s.split && both ? name(audience) + "' " + s.noun : s.noun.charAt(0).toUpperCase() + s.noun.slice(1);
       if (items.length) {
         s.handle = s.render(mount, items, label);
       } else {
@@ -658,6 +666,8 @@
     var groups = sections.map(function (s) {
       var mount = s.split && slot(s.key + "-audience");
       if (!mount) return null;
+      mount.textContent = "";
+      if (!both) return null;
       var g = el("div", "seg");
       g.setAttribute("role", "group");
       g.setAttribute("aria-label", "Library");
@@ -699,6 +709,32 @@
   // Calling it again replaces the carousel; it returns the carousel's handle.
   var testimoniesCarousel = null;
 
+  // Each testimony's address on testimonies.html: its name and year as a
+  // slug (zawjah-umar-2019), numbered on a clash. testimonies.js works them
+  // out the same way; keep the two in step.
+  function testimonySlugs(list) {
+    var seen = {};
+    return list.map(function (t) {
+      var base = (String(t.name || "") + " " + String(t.graduated || "")).normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "testimony";
+      seen[base] = (seen[base] || 0) + 1;
+      return seen[base] > 1 ? base + "-" + seen[base] : base;
+    });
+  }
+
+  // The part of a long testimony the niche shows: its own `excerpt`, else
+  // whole sentences up to about 230 characters. Null when it fits as it is.
+  var TESTIMONY_MAX = 230;
+  function testimonyPart(t) {
+    var text = String(t.quote || "").replace(/\s*\n+\s*/g, " ").trim();
+    if (t.excerpt) return String(t.excerpt);
+    if (text.length <= TESTIMONY_MAX + 40) return null;
+    var cut = -1, re = /[.!?](?=\s)/g, m;
+    while ((m = re.exec(text)) && m.index < TESTIMONY_MAX) cut = m.index + 1;
+    if (cut >= 80) return text.slice(0, cut);
+    return text.slice(0, text.lastIndexOf(" ", TESTIMONY_MAX)) + "…";
+  }
+
   function renderTestimonies(data) {
     var mount = slot("testimonies");
     if (!mount) return null;
@@ -706,17 +742,28 @@
     setText("testimonies-heading", data.heading);
 
     if (testimoniesCarousel) testimoniesCarousel.destroy();
+    var list = data.testimonies || [];
+    var slugs = testimonySlugs(list);
     testimoniesCarousel = createCarousel({
       mount: mount,
-      items: data.testimonies || [],
+      items: list,
       label: "Alumni testimonies",
       perView: function () { return window.innerWidth < 700 ? 1 : window.innerWidth < 1040 ? 2 : 3; },
       // A mihrab niche: the moulding, the recess that holds the testimony, and a sill.
+      // A long testimony shows its opening and a button to the whole of it.
       render: function (t) {
         var slotEl = el("figure", "niche-slot");
         var niche = el("div", "niche");
         var recess = el("div", "niche__recess", ICONS.quote);
-        recess.appendChild(el("blockquote", "testimony__quote", esc(t.quote)));
+        var part = testimonyPart(t);
+        recess.appendChild(el("blockquote", "testimony__quote",
+          esc(part || String(t.quote || "").replace(/\s*\n+\s*/g, " "))));
+        if (part) {
+          var more = el("a", "testimony__more", "Read more " + ICONS.arrow);
+          more.href = "testimonies.html#" + slugs[list.indexOf(t)];
+          more.setAttribute("aria-label", "Read " + (t.name || "this") + "’s full testimony");
+          recess.appendChild(more);
+        }
         recess.appendChild(el("figcaption", "testimony__cite",
           "<b>" + esc(t.name) + "</b>" + (t.graduated ? "Class of " + esc(t.graduated) : "")));
         niche.appendChild(recess);

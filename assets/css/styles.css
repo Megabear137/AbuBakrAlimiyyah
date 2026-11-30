@@ -1309,6 +1309,9 @@ main { position: relative; }
 }
 .carousel:has(> .carousel__arrow) > .carousel__arrow { width: var(--arrow-col, 48px); height: var(--arrow-col, 48px); }
 .carousel:has(> .carousel__arrow) .carousel__dots { grid-column: 2; }
+/* The slides keep the middle column while the arrows are hidden (one page). */
+.carousel:has(> .carousel__arrow) > .carousel__viewport { grid-column: 2; }
+.carousel__dots[hidden] { display: none; }
 .carousel__track {
   display: flex;
   gap: var(--slide-gap, 20px);
@@ -1530,6 +1533,11 @@ main { position: relative; }
   font-style: normal;
 }
 .testimony__cite b { display: block; color: var(--gold-light); font-family: var(--display); font-size: 1.35rem; font-weight: 600; }
+/* The way from a shortened testimony to its whole text on testimonies.html:
+   a small pill of gold hairline on the dark recess. */
+.testimony__more { display: inline-flex; align-items: center; gap: 0.45rem; margin: -0.4rem 0 1.4rem; padding: 0.45rem 1rem; border: 1px solid rgba(238, 194, 90, 0.5); border-radius: 999px; color: var(--gold-light); font: 600 0.66rem var(--sans); letter-spacing: 0.2em; text-decoration: none; text-transform: uppercase; transition: background 0.2s, border-color 0.2s; }
+.testimony__more svg { width: 13px; height: 13px; }
+.testimony__more:hover, .testimony__more:focus-visible { border-color: var(--gold-light); background: rgba(238, 194, 90, 0.14); }
 
 /* The sill: a plank the niche stands on. */
 .niche__sill {
@@ -1544,6 +1552,13 @@ main { position: relative; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 /* The way to graduates.html under the niches: testimonies.json's `cta`. */
+/* The niches' carousel reaches up to 110px past the column on each side
+   where the screen has room (as the videos do), so each niche is wider:
+   ~410px instead of ~337px at 1440. It keeps 16px clear of the screen's edge. */
+.niches {
+  --bleed: clamp(0px, calc((100vw - min(var(--wrap), 100vw - 2 * var(--gutter))) / 2 - 16px), 110px);
+  margin-inline: calc(-1 * var(--bleed));
+}
 .testimonies__cta { margin-top: clamp(2.4rem, 5vw, 3.4rem); text-align: center; }
 
 /* ------------- 11. Articles, videos, footer & the article page -------- */
@@ -1587,6 +1602,9 @@ main { position: relative; }
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
 }
 .slider__art svg { width: 64px; height: 64px; }
+/* An article's own picture (its `image`), cropped to the panel. */
+.slider__art--photo { background-color: var(--board-deep); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.slider__art--photo svg { display: none; }
 .slider__body { position: relative; }
 .slider__tags {
   display: flex;
@@ -2496,6 +2514,20 @@ main { position: relative; }
 .grad-col__names { margin: 0; padding: 0; list-style: none; }
 .grad-col__names li { color: var(--g-text); font: 500 1.3rem/1.75 var(--display); }
 .grad-col__title { color: var(--g-accent); font-style: italic; }
+/* testimonies.html: every testimony in full, in the article's column: the
+   quote mark, the words in Cormorant italic, the name and class beneath, a
+   double rule between them as between the graduating classes. */
+.tstm { padding-top: 130px; }
+.tstm .back { margin-bottom: 1.4rem; }
+.tstm__list { max-width: 720px; margin: 0 auto; }
+.tstm-item { margin: 0; padding: clamp(2.4rem, 5vw, 3.4rem) 0; border-top: 3px double var(--g-line); text-align: center; scroll-margin-top: 90px; }
+.tstm-item:first-child { padding-top: 0.6rem; border-top: 0; }
+.tstm__mark { display: block; width: 34px; height: 27px; margin: 0 auto 1.2rem; color: var(--g-mark); }
+.tstm-item__quote { margin: 0; color: var(--g-text); font: italic 500 clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem)/1.45 var(--display); }
+.tstm-item__quote p + p { margin-top: 0.9em; }
+.tstm-item__cite { margin-top: 1.6rem; color: var(--g-muted); font-size: 0.9rem; }
+.tstm-item__cite b { display: block; color: var(--g-accent); font: 600 1.35rem var(--display); }
+.tstm__cta { margin-top: 2.4rem; text-align: center; }
 @media (max-width: 560px) {
   .grad-cols { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .grad-col { padding: 0; }
@@ -2808,6 +2840,7 @@ main { position: relative; }
   .carousel:has(> .carousel__arrow) { grid-template-columns: minmax(0, 1fr); }
   .carousel > .carousel__arrow { display: none; }
   .carousel:has(> .carousel__arrow) .carousel__dots { grid-column: 1; }
+  .carousel:has(> .carousel__arrow) > .carousel__viewport { grid-column: 1; }
   .bay__well { padding: 0 10px; }
   .tracks__cols { grid-auto-flow: row; }
   .track { padding-inline: 0.2rem; }

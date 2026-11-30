@@ -124,7 +124,7 @@
       html +=
         '<hr class="adm-hr"><h2 class="adm-panel__head">Testimony ' + (sel + 1) + "</h2>" +
         '<label class="adm-label">Quote<textarea data-f="quote" rows="6">' + esc(t.quote) + "</textarea>" +
-        "<small>A few sentences; a long quote overflows its niche.</small></label>" +
+        "<small>A line break starts a new paragraph. A long quote is shortened in its niche, with a Read more button to its full text on testimonies.html.</small></label>" +
         text("Name", t.name, ' data-f="name"') +
         text("Graduated", t.graduated, ' data-f="graduated"', "The year, shown as “Class of …”. May be left empty.") +
         '<div class="adm-row adm-row--gap"><span></span>' +

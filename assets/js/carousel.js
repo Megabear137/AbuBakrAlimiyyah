@@ -15,6 +15,9 @@
    * @param {Function}    opts.render    (item, index) -> HTMLElement
    * @param {Function}    opts.perView   () -> how many slides fit at this width
    * @param {string}      opts.label     accessible name for the carousel
+   * @param {boolean}     [opts.keepSize] size the slides for a full row even
+   *                                     when there are fewer of them (else a
+   *                                     lone slide stretches across the row)
    * @param {HTMLElement} [opts.controls] where the arrows go - a section header,
    *                                      say; without it they flank the slides
    */
@@ -75,8 +78,9 @@
       var perView = Math.max(1, Math.min(opts.perView(), items.length));
       // Each slide is sized so `perView` of them plus the gaps fill the viewport.
       var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      var avail = viewport.getBoundingClientRect().width - gap * (perView - 1);
-      var w = avail / perView;
+      var across = opts.keepSize ? Math.max(1, opts.perView()) : perView;
+      var avail = viewport.getBoundingClientRect().width - gap * (across - 1);
+      var w = avail / across;
 
       Array.prototype.forEach.call(track.children, function (slide) {
         slide.style.width = w + "px";

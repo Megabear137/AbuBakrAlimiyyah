@@ -1,31 +1,31 @@
 {
   "heading": "Alumni Testimonies",
   "kicker": "",
-  "note": "Add or remove testimonies by editing this list.",
+  "note": "Add or remove testimonies by editing this list. A line break in a quote starts a new paragraph. A long quote is shortened on the home page (at a sentence, or to its own \"excerpt\" if it has one) with a button to its full text on testimonies.html.",
   "cta": {
     "label": "View All Graduates",
     "href": "graduates.html"
   },
   "testimonies": [
     {
-      "quote": "I came expecting to memorise rulings and left having learned how the scholars arrived at them. That shift changed the way I read everything.",
-      "name": "Sumayyah Noor",
+      "quote": "My journey through Alimiyyah was one I made with countless du'as, especially when my parents were initially hesitant about my studies. Looking back, one of my greatest transformations was in my Imaan. The hardest part, not surprisingly, wasn't the years of studying, but leaving the madrasah. The bonds formed with teachers and fellow students become a family of their own. Even the smallest habits and phrases of our teachers eventually become part of how we teach. My advice to future students: give this journey your whole heart, take your teachers' advice to heart, and build as many habits of A'maal as you can. They will carry you long after graduation.",
+      "name": "Zawjah Umar",
+      "graduated": "2019"
+    },
+    {
+      "quote": "The Alimiyyah Program has been a tremendous means of personal reformation and spiritual growth for myself, alhamdulillah. I entered these doors filled with ignorance and I now leave them with a sense of direction and fulfillment. Each and every single teacher has played a key role in doing our tarbiyah in the most wisest of ways, allowing for such growth to come to fruition. May Allah SWT accept from them their efforts!",
+      "name": "Anonymous",
+      "graduated": "2026"
+    },
+    {
+      "quote": "Alimiyah was a life changing experience to say the least. It is first the fadl of Allah SWT and then the Duas of my parents and the efforts of my teachers that I am who I am today. Our beloved Asatidha (May Allah SWT preserve them) taught each book, each subject with so much love and sincerity making sure we weren’t just memorizing but engraving it in our hearts and mind. That the bigger picture is to attain closeness to Allah SWT and His book as well increase our love for the Prophet ﷺ and his sunnah. May Allah SWT accept it from them and protect them and allow this institute to prosper so it can benefit many generations to come. Ameen thumma Ameen",
+      "name": "TA",
+      "graduated": "2019"
+    },
+    {
+      "quote": "Alhamdulillah, the Aalimiyyah programme has been one of the most transformative journeys of my life. Beyond enriching my Islamic knowledge, it strengthened my relationship with Allah and reshaped my perspective on life. My esteemed teachers instilled in me the importance of sincere intentions, humility, discipline and the responsibility of sacred knowledge. Despite personal challenges, perseverance, tawakkul and consistent duas kept me steadfast.\nMy advice to future seekers is to renew your intentions, honour your teachers, remain consistent and embody what you learn. Completing Aalimiyyah is not the destination, but the beginning of a lifelong journey of learning, practising and serving Deen.",
+      "name": "Ishrath Unnisa Bint Mubeen",
       "graduated": "2020"
-    },
-    {
-      "quote": "My teacher went through the same page with me four times without once making me feel slow. I try to teach my own students that way now.",
-      "name": "Abdurrahman Sheikh",
-      "graduated": "2022"
-    },
-    {
-      "quote": "TODO: A third alumni testimony.",
-      "name": "TODO: Name",
-      "graduated": "TODO: Year"
-    },
-    {
-      "quote": "TODO: A fourth alumni testimony.",
-      "name": "TODO: Name",
-      "graduated": "TODO: Year"
     }
   ]
 }

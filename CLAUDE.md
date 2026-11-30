@@ -22,7 +22,7 @@ the Apps Script in `tools/reserve/` deployed in a Google account (its README); t
 not on the host.
 
 **Bump the `?v=` query on the CSS/JS links whenever you change those files** — in `index.html`,
-`article.html`, `teacher.html`, `bookstore.html`, `book.html` and `graduates.html` (all load `styles.css`; check each
+`article.html`, `teacher.html`, `bookstore.html`, `book.html`, `graduates.html` and `testimonies.html` (all load `styles.css`; check each
 page's script tags). The static server sends no cache headers, and a stale JS under a new CSS renders
 plausible-looking but wrong markup that has been mistaken for layout bugs. JSON is fetched with
 `cache: "no-cache"` and needs no bump.
@@ -83,6 +83,7 @@ function**, not the HTML (the few strings in HTML are fallbacks).
 | `article.html?id=` | `article.js` | `media.json` |
 | `teacher.html?id=` | `teacher.js` | `teachers.json` |
 | `graduates.html` | `graduates.js` | `graduates.json` |
+| `testimonies.html` | `testimonies.js` | `testimonies.json` |
 | `bookstore.html?group=` | `bookstore.js` (after `curriculum.js`) | `bookstore.json` |
 | `book.html?id=&print=` | `book.js` (after `curriculum.js` and `cart.js`) | `bookstore.json` |
 
@@ -91,8 +92,9 @@ Every page also loads `nav.js` and `cart.js` (the cart's bag button and slip, wh
 
 **Duplicated code that must be kept in step** (the page scripts are self-contained on purpose):
 
-- The header, menu and footer markup is copied across all six HTML pages. Change one, change all.
-- The footer's contact lines are rendered by each page script: `main.js`, `article.js`, `teacher.js`, `bookstore.js`, `book.js`, `graduates.js`.
+- The header, menu and footer markup is copied across all seven HTML pages. Change one, change all.
+- The footer's contact lines are rendered by each page script: `main.js`, `article.js`, `teacher.js`, `bookstore.js`, `book.js`, `graduates.js`, `testimonies.js`.
+- `testimonySlugs()` (a testimony's id from its name and year, `zawjah-umar-2019`) in `main.js` and `testimonies.js`.
 - `inline()` (the `**bold**`/`_italic_`/`[link](href)` renderer, web/mail/phone links only) lives in
   `article.js`, `teacher.js` and `tools/admin/editor.js` (with its inverse `toMarkup()`).
 - `printsOf()` in `bookstore.js`, `book.js`, `cart.js` and `tools/reserve/Code.gs`.
@@ -106,8 +108,9 @@ Every page also loads `nav.js` and `cart.js` (the cart's bag button and slip, wh
 
 ### Script globals (load order matters)
 
-- `carousel.js` → `window.createCarousel({mount, items, render, perView, label, controls})`, returns
-  `{go, layout, destroy}`. Before `main.js`.
+- `carousel.js` → `window.createCarousel({mount, items, render, perView, label, controls, keepSize})`, returns
+  `{go, layout, destroy}`. `keepSize` sizes slides for a full row even when there are fewer (the article
+  cards, so a lone card isn't stretched). Before `main.js`.
 - `curriculum.js` → `window.renderCurriculum(mount, data)` and `renderCurriculum.drawnCover`. Before
   `main.js`, `bookstore.js`, `book.js`.
 - `bookstore.js` → `window.renderBookstore(data, all)` (+ `.tab()`, `bookstore:tab` event). Before `main.js`.
@@ -125,7 +128,12 @@ Every page also loads `nav.js` and `cart.js` (the cart's bag button and slip, wh
 
 - Section heads: `kicker` (✦ eyebrow; empty hides) + `heading`/`label`, no lede.
 - `testimonies.cta` (`{label, href}`, `null` hides): the cream button under the niches, to
-  `graduates.html`. The testimonies editor reads it for its preview but never writes it.
+  `graduates.html` (and at the foot of `testimonies.html`). The testimonies editor reads it for its preview but never writes it.
+- Testimonies (`quote`, `name`, `graduated`, optional `excerpt`): a line break in `quote` starts a paragraph.
+  A quote over ~270 characters shows in its niche as its `excerpt`, else whole sentences up to ~230
+  (`testimonyPart` in `main.js`), with a Read more pill to `testimonies.html#<slug>`, where every
+  testimony is in full. The alumni's own wording, except two misspellings put right
+  ("tramendous", "generous to come") and a missing comma.
 - `graduates.json`: `titles` (`brothers` Maulānā, `sisters` ʿĀlimah, set in italic before every name) and
   `classes[]` oldest first (`year`, `label`, `brothers[]`, `sisters[]`, names without the title; an
   empty side drops its column). The count line and the row of years are worked out from the list;
@@ -150,7 +158,10 @@ Every page also loads `nav.js` and `cart.js` (the cart's bag button and slip, wh
   the card itself is ≥44rem, a container query on `.teacher`, else the bio sits under the name), `id` (slug → `teacher.html?id=`; the home page's cards don't link to it, by request, so the pages
   are reached only by address),
   `body` (strings = paragraphs, `{"heading"}`). Cards stand in list order, packed dense.
-- Articles (`media.json` `articles.brothers`/`sisters`): `id` unique across both lists, `body` blocks
+- Articles (`media.json` `articles.brothers`/`sisters`): the Brothers/Sisters switch shows only while
+  both lists have articles; until then the one with articles is shown alone (for now every article is
+  in `brothers`, followed by four `TODO` placeholders so the cards make a row). An optional `image` (a path, e.g.
+  under `assets/img/articles/`) fills the featured panel on the home page; without one, the board and its book. `id` unique across both lists, `body` blocks
   (string, `{"heading"}`, `{"arabic","quote","source"}`: an ayah or hadith in Amiri, right to left, over
   its translation, each part optional), a non-empty `href` replaces the page. The article page
   opens with the basmalah (Amiri's U+FDFD, the font preloaded), not the `excerpt`, which is only the
@@ -319,8 +330,7 @@ chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1440,5600 \
 - `assets/img/hero-masjid.jpg` is a low-resolution placeholder; replace with a real photo (≥2400px)
   at the same path.
 - Anything marked `TODO:` in `content/*.json` awaits the masjid: the teachers' page biographies (and the years still
-  written `????` in their bios), testimonies 3–4, every article (ids `brothers-1`… are
-  placeholders) and video (the bookstore's `lede` is left empty, which hides it). The footer
+  written `????` in their bios), articles `brothers-2`… (placeholders), every video (the bookstore's `lede` is left empty, which hides it). The footer
   contacts are from smacanada.ca (the program's own address, alimiyyah@smacanada.ca). **Do not invent
   books, teacher details, articles or videos.**
 - The curriculum and bookstore follow `Madresa Book Price List 2024.xlsx`, except (as the masjid
