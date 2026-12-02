@@ -106,7 +106,7 @@
         },
         {
           "edition": "Black cover",
-          "price": "$50.00",
+          "price": "$25.00",
           "cover": "assets/img/books/sahih-muslim-3.jpg"
         }
       ]
@@ -130,12 +130,12 @@
         },
         {
           "edition": "Red and gold cover",
-          "price": "$40.00",
+          "price": "$15.00",
           "cover": "assets/img/books/sunan-abi-dawud.jpg"
         },
         {
           "edition": "Green cover",
-          "price": "$40.00",
+          "price": "$15.00",
           "cover": "assets/img/books/sunan-abi-dawud-2.jpg"
         }
       ]
@@ -211,7 +211,7 @@
         },
         {
           "edition": "Black and gold, Ashrafi Book Depot",
-          "price": "$30.00",
+          "price": "$10.00",
           "cover": "assets/img/books/mishkat-al-masabih.jpg"
         },
         {
@@ -285,7 +285,7 @@
         },
         {
           "edition": "Black and gold, Ashrafi Book Depot",
-          "price": "$25.00",
+          "price": "$15.00",
           "cover": "assets/img/books/sharh-maani-al-athar-2.jpg"
         }
       ],
@@ -473,12 +473,12 @@
       "prints": [
         {
           "edition": "Version 2.2, blue cover",
-          "price": "$9.00",
+          "price": "$10.00",
           "cover": "assets/img/books/tasheel-al-nahw.jpg"
         },
         {
           "edition": "Jāmiʿah Islāmiyah Abū Bakr edition, maroon cover",
-          "price": "$9.00",
+          "price": "$10.00",
           "cover": "assets/img/books/tasheel-al-nahw-2.jpg"
         }
       ]
@@ -531,10 +531,10 @@
       "title": "Tamrīn al-Naḥw",
       "author": "Maulānā Sayyid ʿInāyatullāh Nadwī",
       "subject": "Nahwa",
-      "edition": "Part 2",
+      "edition": "Set of 2 volumes",
       "years": [],
-      "price": "TODO",
-      "description": "An Urdu workbook of exercises in Arabic grammar (nahw).",
+      "price": "$6.00",
+      "description": "An Urdu workbook of exercises in Arabic grammar (nahw). Sold as a set of both volumes.",
       "cover": "assets/img/books/tamrin-al-nahw.jpg",
       "color": "aubergine",
       "featured": false
@@ -545,7 +545,7 @@
       "author": "Maulānā Qārī ʿAbd al-Raḥmān Amritsarī",
       "subject": "Nahwa",
       "years": [],
-      "price": "TODO",
+      "price": "$3.00",
       "description": "TODO: description.",
       "cover": "assets/img/books/kitab-al-nahw.jpg",
       "color": "slate",
@@ -557,7 +557,7 @@
       "author": "Sayyid Ẓafar Aḥmad Jamīl Ḥusāmī",
       "subject": "Nahwa",
       "years": [],
-      "price": "TODO",
+      "price": "$4.00",
       "description": "TODO: description.",
       "cover": "assets/img/books/tadrib-al-nahw.jpg",
       "color": "slate",
@@ -624,24 +624,11 @@
       "title": "Āsān Ṣarf",
       "author": "Muftī Saʿīd Aḥmad Pālanpūrī",
       "subject": "Sarf",
-      "edition": "Part 1",
+      "edition": "Set of 3 volumes",
       "years": [],
-      "price": "TODO",
-      "description": "Maulana Sa'eed Ahmad Palanpuri's Urdu primer of Arabic morphology (sarf), which sets out the patterns of words simply, with exercises.",
+      "price": "$7.00",
+      "description": "Maulana Sa'eed Ahmad Palanpuri's Urdu primer of Arabic morphology (sarf), which sets out the patterns of words simply, with exercises. Sold as a set of all three volumes.",
       "cover": "assets/img/books/asan-sarf.jpg",
-      "color": "petrol",
-      "featured": false
-    },
-    {
-      "id": "asan-sarf-part-3",
-      "title": "Āsān Ṣarf",
-      "author": "Muftī Saʿīd Aḥmad Pālanpūrī",
-      "subject": "Sarf",
-      "edition": "Part 3",
-      "years": [],
-      "price": "TODO",
-      "description": "Maulana Sa'eed Ahmad Palanpuri's Urdu primer of Arabic morphology (sarf), which sets out the patterns of words simply, with exercises.",
-      "cover": "assets/img/books/asan-sarf-part-3.jpg",
       "color": "petrol",
       "featured": false
     },
@@ -717,7 +704,7 @@
       "subject": "Arabic",
       "edition": "Part 1",
       "years": [],
-      "price": "TODO",
+      "price": "$4.00",
       "description": "Maulana Wahid al-Zaman Kairanawi's graded Arabic reader of short, simple passages.",
       "cover": "assets/img/books/al-qiraa-al-wadiha.jpg",
       "color": "ink",
@@ -728,10 +715,10 @@
       "title": "Taʿlīm al-ʿArabiyya: al-Kitāb al-Asāsī",
       "author": "Umm al-Qurā University",
       "subject": "Arabic",
-      "edition": "Book 2, Part 1",
+      "edition": "Set of 4 volumes",
       "years": [],
-      "price": "TODO",
-      "description": "Umm al-Qura University's course in Arabic for those who don't speak it, taught in Arabic.",
+      "price": "$10.00",
+      "description": "Umm al-Qura University's course in Arabic for those who don't speak it, taught in Arabic. Sold as a set of all four volumes.",
       "cover": "assets/img/books/talim-al-arabiyya.jpg",
       "color": "petrol",
       "featured": false
@@ -758,7 +745,7 @@
       "subject": "Arabic",
       "edition": "Part 4",
       "years": [],
-      "price": "TODO",
+      "price": "$15.00",
       "description": "Maulvi Abdus Sattar Khan's Urdu course in the Arabic language, taught through grammar and graded exercises.",
       "cover": "assets/img/books/arabi-ka-muallim.jpg",
       "color": "lapis",
@@ -882,7 +869,7 @@
         },
         {
           "edition": "Lilac cover",
-          "price": "$10.00",
+          "price": "$5.00",
           "cover": "assets/img/books/usul-al-shashi-4.jpg"
         }
       ]
@@ -950,7 +937,7 @@
       "author": "Imām Abū Jaʿfar al-Ṭaḥāwī",
       "subject": "Aqidah",
       "years": [],
-      "price": "TODO",
+      "price": "$4.00",
       "description": "Imam Abu Ja'far al-Tahawi's short statement of the creed of Ahl al-Sunna, without commentary.",
       "cover": "assets/img/books/matn-al-aqida-al-tahawiyya.jpg",
       "color": "ink",
@@ -976,7 +963,7 @@
       "author": "",
       "subject": "Islamic Studies",
       "years": [],
-      "price": "TODO",
+      "price": "$10.00",
       "description": "TODO: description.",
       "cover": "assets/img/books/talim-al-haq.jpg",
       "color": "ink",
@@ -1004,7 +991,7 @@
       "author": "Maulānā ʿĀshiq Ilāhī Mīrṭhī",
       "subject": "History",
       "years": [],
-      "price": "TODO",
+      "price": "$4.00",
       "description": "TODO: description.",
       "cover": "assets/img/books/tarikh-e-islam.jpg",
       "color": "lapis",
@@ -1044,7 +1031,7 @@
       "author": "Muftī Saʿīd Aḥmad Pālanpūrī, after Maulānā ʿAbdullāh Gangohī",
       "subject": "Mantiq",
       "years": [],
-      "price": "TODO",
+      "price": "$4.00",
       "description": "TODO: description.",
       "cover": "assets/img/books/asan-mantiq.jpg",
       "color": "oxblood",
@@ -1058,7 +1045,7 @@
       "years": [
         "Third Year"
       ],
-      "price": "TODO",
+      "price": "$4.00",
       "description": "TODO: description.",
       "cover": "assets/img/books/faiz-e-siddiq.jpg",
       "color": "slate",
